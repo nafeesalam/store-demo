@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northwind Goods – Demo Store (Physical + Digital)</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f4ef;--surface:#fff;--text:#1b1b1f;--muted:#65656f;--accent:#e4572e;--accent2:#2e6be4;--line:#e3e0d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f13;--surface:#171921;--text:#f1f1f4;--muted:#9a9aa8;--accent:#ff7a4d;--accent2:#6b9bff;--line:#262936}}
+:root[data-theme="dark"]{--bg:#0e0f13;--surface:#171921;--text:#f1f1f4;--muted:#9a9aa8;--accent:#ff7a4d;--accent2:#6b9bff;--line:#262936}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:20px}.logo b{color:var(--accent)}
+nav .links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+.cartbtn{background:var(--text);color:var(--bg);border:0;border-radius:99px;padding:8px 16px;font-weight:600;cursor:pointer}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;min-height:560px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:6px 12px;border-radius:99px}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-.035em;margin:16px 0}
+.hero p{color:var(--muted);font-size:18px;max-width:480px}
+.btn{display:inline-block;border:0;cursor:pointer;font-weight:700;font-size:15px;padding:14px 24px;border-radius:12px;background:var(--accent);color:#fff;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:8px}
+#stage{height:520px;width:100%;position:relative}
+#stage canvas{display:block;width:100%!important;height:100%!important}
+.strip{border-block:1px solid var(--line);background:var(--surface)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-block:22px;font-size:14px}
+.strip span{color:var(--muted);display:block;font-size:13px}
+section{padding:76px 0}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 36px;max-width:560px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.cat{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:8px 16px;border-radius:99px;cursor:pointer;font-size:14px}
+.cat.on{background:var(--text);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.thumb{height:170px;display:grid;place-items:center;font-size:64px}
+.card .b{padding:16px}
+.badge{font-size:11px;font-weight:700;color:var(--accent2);background:color-mix(in srgb,var(--accent2) 13%,transparent);padding:3px 8px;border-radius:6px}
+.card h3{margin:10px 0 4px;font-size:17px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.price{font-weight:800}.stock{font-size:12px;color:var(--muted)}
+.add{background:var(--text);color:var(--bg);border:0;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.step i{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;margin-bottom:12px}
+.step p{color:var(--muted);font-size:14px;margin:6px 0 0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.feat div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:15px}
+.feat b{display:block;margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:12px;transition:transform .35s;z-index:50;font-size:14px}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(24px);transition:all .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}#stage{height:340px}.strip .wrap,.steps{grid-template-columns:1fr 1fr}nav .links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">Northwind<b>.</b></a>
+<div class="links"><a href="#shop">Shop</a><a href="#how">How delivery works</a><a href="#features">Features</a></div>
+<button class="cartbtn" id="cartbtn">Cart (<span id="cc">0</span>)</button></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div><span class="tag">Demo store · Physical + Digital</span>
+<h1>Gear that ships to your door. Guides that land in your inbox.</h1>
+<p>Every order includes instant e-book downloads the moment payment clears, while your physical parcel travels worldwide.</p>
+<a class="btn" href="#shop">Shop the collection</a><a class="btn ghost" href="#how">See how it works</a></div>
+<div id="stage" aria-label="Interactive 3D product box with floating e-books"></div>
+</div></header>
+
+<div class="strip"><div class="wrap">
+<div><b>Worldwide shipping</b><span>Live rates at checkout</span></div>
+<div><b>Instant e-books</b><span>Download after payment</span></div>
+<div><b>Secure payments</b><span>Cards, Apple Pay, PayPal</span></div>
+<div><b>Mobile-first</b><span>Fast on every device</span></div></div></div>
+
+<section id="shop"><div class="wrap">
+<h2>Shop by category</h2><p class="sub">Each physical product bundles a digital guide. Inventory updates automatically.</p>
+<div class="cats" id="cats"></div><div class="grid" id="grid"></div></div></section>
+
+<section id="how" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Automatic digital delivery</h2><p class="sub">Recommended workflow (WooCommerce or Shopify): the file is attached to the product and released after payment.</p>
+<div class="steps">
+<div class="step reveal"><i>1</i><b>Customer pays</b><p>Secure checkout with cards and wallets.</p></div>
+<div class="step reveal"><i>2</i><b>Payment clears</b><p>Order status updates automatically.</p></div>
+<div class="step reveal"><i>3</i><b>E-book unlocked</b><p>Expiring, limited-use download link is emailed.</p></div>
+<div class="step reveal"><i>4</i><b>Parcel ships</b><p>Print the label from your dashboard.</p></div></div></div></section>
+
+<section id="features"><div class="wrap">
+<h2>What the store owner gets</h2><p class="sub">Everything in your brief, manageable without code.</p>
+<div class="feat">
+<div class="reveal"><b>Order dashboard</b>Print shipping labels, track fulfilment, update downloadable files.</div>
+<div class="reveal"><b>Real-time shipping rates</b>Carrier-calculated rates for worldwide delivery.</div>
+<div class="reveal"><b>Inventory tracking</b>Stock counts and low-stock alerts per product.</div>
+<div class="reveal"><b>SEO and speed</b>Clean markup, compressed images, caching, meta tags.</div>
+<div class="reveal"><b>Easy editing</b>Add products and change copy from a simple admin panel.</div>
+<div class="reveal"><b>Hand-off video</b>Short walkthrough on products, shipping and digital assets.</div></div></div></section>
+
+<footer><div class="wrap">Concept demo built to show design direction and interactions. The live store would be built on Shopify or WooCommerce with real payments, shipping and file delivery.</div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const P=[
+{n:"Trail Backpack 28L",c:"Outdoor",p:89,s:14,e:"🎒",d:"Route Planning Guide (PDF)",bg:"#e4572e22"},
+{n:"Steel Water Bottle",c:"Outdoor",p:32,s:40,e:"🧴",d:"Hydration Handbook (E-book)",bg:"#2e6be422"},
+{n:"Pour-Over Coffee Kit",c:"Kitchen",p:64,s:9,e:"☕",d:"Brew Masterclass (E-book)",bg:"#e4a02e22"},
+{n:"Cast Iron Skillet",c:"Kitchen",p:55,s:22,e:"🍳",d:"50 Recipes Cookbook (PDF)",bg:"#2ea36b22"},
+{n:"Desk Planner Set",c:"Office",p:41,s:31,e:"📓",d:"Productivity Workbook (PDF)",bg:"#8a2ee422"},
+{n:"Wireless Desk Lamp",c:"Office",p:73,s:6,e:"💡",d:"Ergonomics Guide (PDF)",bg:"#e42e8a22"}];
+let cat="All",n=0;const $=id=>document.getElementById(id);
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2200)}
+function render(){
+ $("cats").innerHTML=["All",...new Set(P.map(x=>x.c))].map(c=>`<button class="cat ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+ $("grid").innerHTML=P.filter(x=>cat==="All"||x.c===cat).map(x=>`<div class="card"><div class="thumb" style="background:${x.bg}">${x.e}</div><div class="b"><span class="badge">+ ${x.d}</span><h3>${x.n}</h3><div class="stock">${x.s} in stock</div><div class="row"><span class="price">$${x.p}</span><button class="add" data-n="${x.n}">Add to cart</button></div></div></div>`).join("");
+}
+document.addEventListener("click",e=>{
+ const c=e.target.closest(".cat"),a=e.target.closest(".add");
+ if(c){cat=c.dataset.c;render()}
+ if(a){n++;$("cc").textContent=n;toast("Added: "+a.dataset.n+" (e-book included)")}
+ if(e.target.closest("#cartbtn"))toast("Demo only: checkout would open here");
+});
+render();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add("in")}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+(function(){
+ const host=$("stage");
+ if(typeof THREE==="undefined"){host.innerHTML='<div style="display:grid;place-items:center;height:100%;font-size:90px">📦</div>';return}
+ try{
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(r.domElement);
+ const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,.6,7);
+ s.add(new THREE.AmbientLight(0xffffff,.7));
+ const l=new THREE.DirectionalLight(0xffffff,.9);l.position.set(4,6,5);s.add(l);
+ const g=new THREE.Group();s.add(g);
+ const box=new THREE.Mesh(new THREE.BoxGeometry(2,1.5,1.6),new THREE.MeshStandardMaterial({color:0xe4572e,roughness:.45,metalness:.1}));g.add(box);
+ const tape=new THREE.Mesh(new THREE.BoxGeometry(.3,1.52,1.62),new THREE.MeshStandardMaterial({color:0xf3d9b1,roughness:.6}));g.add(tape);
+ const books=[],cols=[0x2e6be4,0x2ea36b,0x8a2ee4];
+ cols.forEach((c,i)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.9,1.2,.14),new THREE.MeshStandardMaterial({color:c,roughness:.4}));b.userData.a=i*2.094;g.add(b);books.push(b)});
+ let mx=0,my=0;addEventListener("pointermove",e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+ function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ size();addEventListener("resize",size);
+ const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ (function loop(t){
+  t*=.001;if(!reduce){box.rotation.y=t*.5;tape.rotation.y=t*.5;box.position.y=tape.position.y=Math.sin(t*1.2)*.12;
+  books.forEach(b=>{const a=b.userData.a+t*.8;b.position.set(Math.cos(a)*2.6,Math.sin(t*1.5+a)*.4+.3,Math.sin(a)*1.8);b.rotation.y=-a+Math.PI/2;b.rotation.z=Math.sin(t+a)*.2});}
+  g.rotation.x+=((my*.4)-g.rotation.x)*.05;g.rotation.y+=((mx*.8)-g.rotation.y)*.05;
+  r.render(s,cam);requestAnimationFrame(loop)})(0);
+ }catch(err){host.innerHTML='<div style="display:grid;place-items:center;height:100%;font-size:90px">📦</div>'}
+})();
+</script>
+</body>
+</html>
